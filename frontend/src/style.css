@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #e9e7e2;
+  --surface: #f7f6f3;
+  --surface-2: #efeee9;
+  --ink: #1c1b19;
+  --ink-soft: #4a4742;
+  --ink-faint: #7a756c;
+  --line: #c9c4bb;
+  --line-strong: #a8a297;
+  --accent: #b45309;
+  --accent-soft: #f3e6d4;
+  --ok: #3f6b3a;
+  --ok-soft: #e4efe2;
+  --warn: #8a6a1a;
+  --warn-soft: #f3edd6;
+
+  --panel-header-h: 2.4rem;
+  --panel-body-h: 312px;
+
+  --sans: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', 'Consolas', monospace;
+
+  font: 14px/1.45 var(--sans);
+  color: var(--ink-soft);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    linear-gradient(180deg, #f1efe9 0%, var(--bg) 180px),
+    var(--bg);
+  min-height: 100svh;
+}
+
+h1, h2, h3 {
+  font-family: var(--sans);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+h1 { font-size: 1.25rem; margin: 0; }
+h2 { font-size: 0.95rem; margin: 0; }
+h3 { font-size: 0.85rem; margin: 0; }
+
+p { margin: 0; }
+
+#app {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.panel-body {
+  padding: 0.8rem;
+}
+
+.status-pill {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  padding: 0.1rem 0;
+  border: none;
+  background: transparent;
+  color: var(--ink-faint);
+}
+
+.status-pill.live {
+  color: var(--ok);
+}
+
+.status-pill.stale {
+  color: var(--warn);
+}
+
+.status-pill.offline {
+  color: var(--ink-faint);
+}
+
+.btn {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: var(--ink-faint);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #f7f6f3;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #2e2c28;
+  border-color: #2e2c28;
+  color: #f7f6f3;
+}
+
+.field-label {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  margin-bottom: 0.25rem;
+}
+
+.field-input {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+}
+
+.field-input:focus {
+  border-color: var(--ink-faint);
+}
+
+.field-input:disabled {
+  opacity: 0.55;
+  background: var(--surface-2);
+}
+
+.mono-value {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+
+.mono-value.accent {
+  color: var(--accent);
+}
+
+.mono-value.dim {
+  color: var(--ink-faint);
+}
+
+.leaflet-container {
+  background: #ddd9d0;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+}
+
+.leaflet-control-zoom a {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(247, 246, 243, 0.9) !important;
+  color: var(--ink-faint) !important;
+  font-size: 0.65rem !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--accent) !important;
+}
